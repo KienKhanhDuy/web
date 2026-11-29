@@ -1,0 +1,1304 @@
+/* ==========================================================================
+   HƯƠNG SẮC ĐẤT PHÙ SA - LUXURY ORGANIC UI (EXTENDED EDITION)
+   Tối ưu cho Vue.js 3 + Bootstrap 5.3 | Giữ nguyên chuẩn Responsive & In ấn
+   ========================================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap');
+
+:root {
+  /* Bảng màu xanh nông sản hữu cơ */
+  --green-950: #07230c;
+  --green-900: #0d3b14;
+  --green-800: #1b5e20;
+  --green-700: #2e7d32;
+  --green-600: #388e3c;
+  --green-500: #4caf50;
+  --green-300: #a5d6a7;
+  --green-200: #c8e6c9;
+  --green-100: #e8f5e9;
+  --green-50: #f4fbf5;
+
+  /* Màu nhấn mùa thu hoạch & Flash Sale */
+  --gold-600: #d97706;
+  --gold-500: #f59e0b;
+  --gold-100: #fef3c7;
+  --red-700: #b91c1c;
+  --red-600: #dc2626;
+  --red-500: #ef4444;
+  --red-100: #fee2e2;
+
+  /* Nền & Chữ */
+  --bg-page: #f4f8f5;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fbf9;
+  --border-soft: rgba(27, 94, 32, 0.12);
+  --border-strong: rgba(27, 94, 32, 0.28);
+
+  --text-dark: #16241a;
+  --text-secondary: #435548;
+  --text-muted: #64748b;
+
+  /* Bo góc, Đổ bóng & Chuyển động */
+  --radius-xl: 28px;
+  --radius-card: 20px;
+  --radius-md: 14px;
+  --radius-btn: 12px;
+
+  --shadow-xs: 0 2px 8px rgba(13, 59, 20, 0.05);
+  --shadow-soft: 0 8px 28px rgba(13, 59, 20, 0.07);
+  --shadow-md: 0 12px 32px rgba(13, 59, 20, 0.11);
+  --shadow-hover: 0 20px 42px rgba(13, 59, 20, 0.16);
+  --shadow-green: 0 8px 20px rgba(27, 94, 32, 0.24);
+  --shadow-red: 0 8px 20px rgba(220, 38, 38, 0.24);
+
+  --transition-fast: all 0.18s ease;
+  --transition-base: all 0.28s cubic-bezier(0.25, 0.8, 0.25, 1);
+  --transition-slow: all 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   1. THIẾT LẬP NỀN TẢNG, CUỘN TRANG & TIỆN ÍCH CHUNG
+   ========================================================================== */
+
+[v-cloak] {
+  display: none !important;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  background-color: var(--bg-page);
+  background-image:
+    radial-gradient(circle at 8% 4%, rgba(76, 175, 80, 0.11) 0%, transparent 38%),
+    radial-gradient(circle at 92% 18%, rgba(245, 158, 11, 0.06) 0%, transparent 30%),
+    radial-gradient(circle at 95% 96%, rgba(27, 94, 32, 0.09) 0%, transparent 42%);
+  background-attachment: fixed;
+  font-family: 'Be Vietnam Pro', 'Segoe UI', Tahoma, sans-serif;
+  color: var(--text-dark);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: var(--green-200);
+  color: var(--green-950);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #e6efe8;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #66bb6a 0%, #2e7d32 100%);
+  border-radius: 999px;
+  border: 2px solid #e6efe8;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2e7d32 0%, #0d3b14 100%);
+}
+
+.cursor-pointer {
+  cursor: pointer;
+}
+
+.grayscale {
+  filter: grayscale(85%) brightness(0.95);
+}
+
+a {
+  transition: var(--transition-fast);
+}
+
+/* ==========================================================================
+   2. TOPBAR & NAVBAR KÍNH MỜ (KHÔNG XUỐNG DÒNG TRÊN LAPTOP)
+   ========================================================================== */
+
+.topbar {
+  background: linear-gradient(90deg, var(--green-950) 0%, var(--green-800) 50%, var(--green-700) 100%);
+  color: #edf7ee;
+  font-weight: 500;
+  font-size: 0.84rem;
+  letter-spacing: 0.15px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  position: relative;
+}
+
+.topbar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.08), transparent);
+  pointer-events: none;
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.92) !important;
+  backdrop-filter: blur(18px) saturate(160%);
+  -webkit-backdrop-filter: blur(18px) saturate(160%);
+  border-bottom: 1px solid rgba(27, 94, 32, 0.12);
+  box-shadow: 0 6px 24px rgba(13, 59, 20, 0.05);
+  padding-top: 0.65rem;
+  padding-bottom: 0.65rem;
+  transition: var(--transition-base);
+}
+
+.navbar-brand {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.brand-title {
+  color: var(--green-900);
+  letter-spacing: 0.35px;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.brand-subtitle {
+  color: var(--green-600);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.navbar-brand svg {
+  transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+  filter: drop-shadow(0 3px 6px rgba(27, 94, 32, 0.22));
+}
+
+.navbar-brand:hover svg {
+  transform: scale(1.08) rotate(-6deg);
+}
+
+.navbar .nav-link {
+  color: #2c3e32;
+  padding: 0.48rem 0.82rem !important;
+  border-radius: 11px;
+  font-size: 0.91rem;
+  font-weight: 600;
+  white-space: nowrap;
+  position: relative;
+  transition: var(--transition-base);
+}
+
+.navbar .nav-link::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 4px;
+  width: 0;
+  height: 2.5px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--green-600), var(--green-800));
+  transform: translateX(-50%);
+  transition: width 0.25s ease;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+  color: var(--green-800) !important;
+  background-color: var(--green-100);
+}
+
+.navbar .nav-link:hover::after,
+.navbar .nav-link.active::after {
+  width: 56%;
+}
+
+/* Giữ nút trên Navbar luôn nằm gọn trên 1 hàng */
+.navbar .btn {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.navbar-toggler {
+  border: 1.5px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 0.35rem 0.55rem;
+}
+
+.navbar-toggler:focus {
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.18);
+}
+
+/* Nút Giỏ hàng trên Navbar dạng Pill */
+.btn-cart-nav {
+  background: linear-gradient(180deg, #ffffff 0%, var(--green-50) 100%);
+  color: var(--green-800);
+  border: 1.5px solid rgba(46, 125, 50, 0.36);
+  border-radius: 999px;
+  padding: 6px 13px;
+  font-weight: 700;
+  font-size: 0.89rem;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-base);
+}
+
+.btn-cart-nav:hover {
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%);
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-green);
+}
+
+.cart-count-pill {
+  background: linear-gradient(135deg, var(--red-500) 0%, var(--red-700) 100%);
+  color: #ffffff;
+  font-size: 0.76rem;
+  font-weight: 800;
+  min-width: 23px;
+  height: 23px;
+  padding: 0 6px;
+  border-radius: 999px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  box-shadow: 0 2px 6px rgba(220, 38, 38, 0.38);
+}
+
+/* Dropdown menu tài khoản mượt mà */
+.dropdown-menu {
+  border: 1px solid var(--border-soft);
+  border-radius: 16px;
+  padding: 0.45rem;
+  box-shadow: var(--shadow-md);
+  animation: fadeSlideDown 0.2s ease-out;
+}
+
+.dropdown-item {
+  border-radius: 10px;
+  padding: 0.52rem 0.85rem;
+  font-weight: 500;
+  font-size: 0.91rem;
+  transition: var(--transition-fast);
+}
+
+.dropdown-item:hover {
+  background-color: var(--green-100);
+  color: var(--green-900);
+  transform: translateX(3px);
+}
+
+@keyframes fadeSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   3. HERO BANNER & KHỐI SECTION NỘI DUNG
+   ========================================================================== */
+
+.hero-banner {
+  background:
+    radial-gradient(circle at 96% 6%, rgba(46, 125, 50, 0.15) 0%, transparent 32%),
+    radial-gradient(circle at 6% 96%, rgba(245, 158, 11, 0.12) 0%, transparent 34%),
+    radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.55) 0%, transparent 45%),
+    linear-gradient(135deg, #e7f6e9 0%, #d8eed2 52%, #c5e6c7 100%);
+  border-radius: var(--radius-xl);
+  border: 1.5px solid rgba(46, 125, 50, 0.2);
+  box-shadow: var(--shadow-md);
+  position: relative;
+  overflow: visible;
+  z-index: 25;
+}
+
+.hero-banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-title {
+  color: var(--green-900);
+  letter-spacing: -0.5px;
+  line-height: 1.22;
+  font-weight: 800;
+  text-shadow: 0 2px 12px rgba(255, 255, 255, 0.5);
+}
+
+.hero-img {
+  max-height: 295px;
+  object-fit: cover;
+  border-radius: 22px !important;
+  border: 5px solid #ffffff;
+  box-shadow: 0 18px 36px rgba(13, 59, 20, 0.2);
+  transition: var(--transition-slow);
+}
+
+.hero-banner:hover .hero-img {
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 24px 44px rgba(13, 59, 20, 0.26);
+}
+
+/* Ô tìm kiếm trên Hero Banner */
+.hero-banner .input-group,
+.hero-banner .form-control {
+  box-shadow: 0 8px 22px rgba(13, 59, 20, 0.08);
+}
+
+/* ==========================================================================
+   3.1. KHUNG GỢI Ý TÌM KIẾM XỔ XUỐNG (LIVE SEARCH SUGGESTION DROPDOWN)
+   ========================================================================== */
+
+.hero-search-wrapper {
+  z-index: 40;
+}
+
+.search-suggest-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  right: 0;
+  background: #ffffff;
+  border: 1.5px solid rgba(46, 125, 50, 0.24);
+  border-radius: 18px;
+  box-shadow: 0 20px 44px rgba(13, 59, 20, 0.22);
+  z-index: 50;
+  overflow: hidden;
+  animation: fadeSlideDown 0.18s ease-out;
+}
+
+.search-suggest-header {
+  background: linear-gradient(90deg, var(--green-50) 0%, #ffffff 100%);
+}
+
+.search-suggest-list {
+  max-height: 360px;
+  overflow-y: auto;
+}
+
+.search-suggest-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  border-bottom: 1px solid #eef4ef;
+  cursor: pointer;
+  transition: background-color 0.16s ease;
+}
+
+.search-suggest-item:last-child {
+  border-bottom: none;
+}
+
+.search-suggest-item:hover {
+  background-color: var(--green-50);
+}
+
+.search-suggest-thumb {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
+  border: 1px solid #e2ece3;
+  background-color: var(--green-50);
+}
+
+.search-suggest-action {
+  flex-shrink: 0;
+}
+
+.search-suggest-action .btn {
+  white-space: nowrap;
+  font-size: 0.78rem;
+}
+
+.search-suggest-footer {
+  background: var(--green-100);
+  color: var(--green-900);
+  border: none;
+  border-top: 1px solid rgba(46, 125, 50, 0.18);
+  border-radius: 0 !important;
+  transition: var(--transition-fast);
+}
+
+.search-suggest-footer:hover {
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%);
+  color: #ffffff;
+}
+
+.tag-chip {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--green-800);
+  padding: 4px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.83rem;
+  border: 1px solid rgba(46, 125, 50, 0.22);
+  box-shadow: 0 2px 6px rgba(13, 59, 20, 0.05);
+  transition: var(--transition-base);
+}
+
+.tag-chip:hover {
+  background: linear-gradient(135deg, var(--green-700), var(--green-900));
+  color: #ffffff;
+  border-color: transparent;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-green);
+}
+
+.section-card {
+  background: var(--bg-surface);
+  border-radius: 26px;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  transition: var(--transition-base);
+}
+
+.section-card:hover {
+  border-color: rgba(46, 125, 50, 0.2);
+  box-shadow: var(--shadow-md);
+}
+
+/* ==========================================================================
+   4. FLASH SALE GIỜ VÀNG & TRỢ LÝ ĐI CHỢ THEO NGÂN SÁCH
+   ========================================================================== */
+
+.flash-sale-box {
+  background:
+    repeating-linear-gradient(
+      -45deg,
+      rgba(225, 29, 72, 0.025) 0px,
+      rgba(225, 29, 72, 0.025) 14px,
+      transparent 14px,
+      transparent 28px
+    ),
+    linear-gradient(135deg, #fff5f5 0%, #ffe4e6 100%);
+  border: 2px solid #fecdd3;
+  border-radius: var(--radius-xl);
+  box-shadow: 0 14px 36px rgba(225, 29, 72, 0.09);
+  position: relative;
+  overflow: hidden;
+}
+
+.flash-sale-box::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #f97316, #ef4444, #e11d48, #f97316);
+  background-size: 200% 100%;
+  animation: gradientFlow 4s linear infinite;
+}
+
+@keyframes gradientFlow {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.timer-box {
+  background: linear-gradient(180deg, #f43f5e 0%, #b91c1c 100%);
+  color: #ffffff;
+  font-weight: 800;
+  font-size: 0.96rem;
+  padding: 6px 11px;
+  border-radius: 10px;
+  min-width: 40px;
+  text-align: center;
+  display: inline-block;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  box-shadow: 0 4px 10px rgba(185, 28, 28, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.35);
+}
+
+@keyframes pulseSale {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.35);
+  }
+  50% {
+    transform: scale(1.04);
+    box-shadow: 0 0 0 8px rgba(220, 38, 38, 0);
+  }
+}
+
+.pulse-badge {
+  animation: pulseSale 2.2s infinite ease-in-out;
+}
+
+.flash-sale-box .progress {
+  background-color: rgba(220, 38, 38, 0.14);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.flash-sale-box .progress-bar {
+  background: linear-gradient(90deg, #f97316 0%, #dc2626 100%);
+  border-radius: 999px;
+}
+
+.budget-planner-box {
+  background:
+    radial-gradient(circle at 90% 10%, rgba(255, 255, 255, 0.65) 0%, transparent 45%),
+    linear-gradient(135deg, #f1f8e9 0%, #dcefd2 55%, #d0e8c5 100%);
+  border: 1.5px solid rgba(46, 125, 50, 0.24);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-soft);
+  position: relative;
+  overflow: hidden;
+}
+
+.budget-planner-box .bg-white {
+  border-radius: 20px !important;
+  border: 1px solid rgba(27, 94, 32, 0.12);
+  box-shadow: var(--shadow-xs);
+}
+
+/* ==========================================================================
+   5. THẺ SẢN PHẨM (PRODUCT CARDS) - HIỆU ỨNG SANG TRỌNG
+   ========================================================================== */
+
+.product-card {
+  border: 1px solid #dfeae1 !important;
+  border-radius: var(--radius-card) !important;
+  background: var(--bg-surface);
+  box-shadow: var(--shadow-soft);
+  transition: var(--transition-base);
+  overflow: hidden;
+  position: relative;
+}
+
+.product-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -120%;
+  width: 65%;
+  height: 210px;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.36) 50%, transparent 80%);
+  z-index: 2;
+  pointer-events: none;
+  transition: left 0.65s ease;
+}
+
+.product-card:hover::before {
+  left: 140%;
+}
+
+.product-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-hover);
+  border-color: #81c784 !important;
+}
+
+.product-img {
+  height: 210px;
+  object-fit: cover;
+  width: 100%;
+  background-color: var(--green-50);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.product-card:hover .product-img {
+  transform: scale(1.07);
+}
+
+.product-card .card-body {
+  padding: 1.05rem 1.1rem 1.15rem;
+}
+
+.product-card .card-title {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  transition: color 0.2s ease;
+}
+
+.product-card:hover .card-title {
+  color: var(--green-700) !important;
+}
+
+.product-card p.text-muted {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 38px;
+  line-height: 1.48;
+  font-size: 0.85rem;
+}
+
+.product-card .badge {
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  padding: 0.4em 0.72em;
+  border-radius: 999px;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.12);
+}
+
+/* ==========================================================================
+   6. NÚT BẤM, BADGE & BIỂU MẪU NHẬP LIỆU
+   ========================================================================== */
+
+.btn {
+  border-radius: var(--radius-btn);
+  font-weight: 600;
+  letter-spacing: 0.1px;
+  transition: var(--transition-base);
+}
+
+.btn:active {
+  transform: scale(0.97) !important;
+}
+
+.btn-success {
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 14px rgba(27, 94, 32, 0.22);
+}
+
+.btn-success:hover {
+  background: linear-gradient(135deg, var(--green-800) 0%, var(--green-950) 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-green);
+}
+
+.btn-danger {
+  background: linear-gradient(135deg, var(--red-500) 0%, var(--red-700) 100%) !important;
+  border: none !important;
+  color: #ffffff !important;
+  box-shadow: 0 4px 12px rgba(185, 28, 28, 0.22);
+}
+
+.btn-danger:hover {
+  background: linear-gradient(135deg, var(--red-600) 0%, #991b1b 100%) !important;
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-red);
+}
+
+.btn-warning {
+  background: linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%) !important;
+  border: none !important;
+  color: #1f2937 !important;
+  box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+}
+
+.btn-warning:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(245, 158, 11, 0.35);
+}
+
+.btn-outline-success {
+  color: var(--green-800) !important;
+  border: 1.5px solid rgba(46, 125, 50, 0.42) !important;
+  background-color: #ffffff;
+}
+
+.btn-outline-success:hover,
+.btn-outline-success.active {
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-green);
+}
+
+.btn-outline-secondary {
+  border-width: 1.5px;
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-1px);
+}
+
+.form-control,
+.form-select {
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  padding: 0.56rem 0.92rem;
+  font-size: 0.93rem;
+  background-color: #ffffff;
+  transition: var(--transition-base);
+}
+
+.form-control:hover,
+.form-select:hover {
+  border-color: #94a3b8;
+}
+
+.form-control:focus,
+.form-select:focus {
+  border-color: var(--green-600);
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.16);
+}
+
+.form-check-input:checked {
+  background-color: var(--green-700);
+  border-color: var(--green-700);
+}
+
+.form-check-input:focus {
+  box-shadow: 0 0 0 4px rgba(46, 125, 50, 0.18);
+  border-color: var(--green-600);
+}
+
+.input-group-text {
+  border-radius: 12px;
+  border: 1.5px solid #cbd5e1;
+  background-color: var(--green-50);
+  color: var(--green-800);
+}
+
+/* ==========================================================================
+   7. GIỎ HÀNG NỔI GÓC DƯỚI & THÔNG BÁO ĐƠN HÀNG THẬT
+   ========================================================================== */
+
+.floating-cart-pill {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 1040;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-950) 100%);
+  color: #ffffff;
+  border: 2px solid rgba(165, 214, 167, 0.85);
+  padding: 10px 20px 10px 12px;
+  border-radius: 999px;
+  box-shadow: 0 14px 32px rgba(13, 59, 20, 0.4), inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  cursor: pointer;
+  transition: var(--transition-base);
+}
+
+.floating-cart-pill:hover {
+  transform: translateY(-5px) scale(1.02);
+  box-shadow: 0 18px 38px rgba(13, 59, 20, 0.5);
+  border-color: #ffffff;
+}
+
+.floating-cart-icon {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.18);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.15rem;
+}
+
+.floating-cart-badge {
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  background: linear-gradient(135deg, var(--red-500), var(--red-700));
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 800;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 5px;
+  border-radius: 999px;
+  border: 2px solid #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.floating-cart-info small {
+  font-size: 0.72rem;
+  opacity: 0.9;
+  line-height: 1.15;
+}
+
+.floating-cart-info strong {
+  font-size: 1rem;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+/* Popup thông báo đơn hàng thật góc trái dưới */
+.social-proof-popup {
+  position: fixed;
+  bottom: 24px;
+  left: 24px;
+  z-index: 1045;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  padding: 14px 16px;
+  border-radius: 18px;
+  max-width: 365px;
+  border: 1px solid #cce7d2 !important;
+  border-left: 5px solid var(--green-700) !important;
+  box-shadow: 0 16px 36px rgba(13, 59, 20, 0.16) !important;
+  animation: slideInUp 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Toast thông báo */
+.toast {
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.2) !important;
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.2) !important;
+  overflow: hidden;
+}
+
+/* ==========================================================================
+   8. BẢNG ĐIỀU KHIỂN QUẢN TRỊ (ADMIN DASHBOARD)
+   ========================================================================== */
+
+.admin-wrapper .bg-white {
+  border-radius: 20px !important;
+  border: 1px solid var(--border-soft);
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-base);
+}
+
+.admin-wrapper .shadow-sm:hover {
+  box-shadow: var(--shadow-soft) !important;
+}
+
+.nav-pills .nav-link {
+  color: var(--text-dark);
+  border-radius: 12px;
+  padding: 10px 14px;
+  font-weight: 600;
+  font-size: 0.92rem;
+  margin-bottom: 4px;
+  transition: var(--transition-base);
+}
+
+.nav-pills .nav-link:hover {
+  background-color: var(--green-100);
+  color: var(--green-900);
+  transform: translateX(3px);
+}
+
+.nav-pills .nav-link.active {
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%) !important;
+  color: #ffffff !important;
+  box-shadow: var(--shadow-green);
+}
+
+.table-responsive {
+  border-radius: 14px;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table > thead th {
+  background-color: var(--green-50);
+  color: var(--green-900);
+  font-weight: 700;
+  font-size: 0.84rem;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  border-bottom: 2px solid var(--green-200);
+  white-space: nowrap;
+}
+
+.table > :not(caption) > * > * {
+  padding: 0.82rem 0.7rem;
+  vertical-align: middle;
+}
+
+.table-hover > tbody > tr {
+  transition: background-color 0.16s ease;
+}
+
+.table-hover > tbody > tr:hover > * {
+  background-color: rgba(232, 245, 233, 0.55);
+}
+
+/* ==========================================================================
+   9. CỬA SỔ MODAL, TAB CHI TIẾT & TIẾN TRÌNH ĐƠN HÀNG 4 BƯỚC
+   ========================================================================== */
+
+.modal-backdrop.show {
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+}
+
+.modal-content {
+  border-radius: 24px !important;
+  border: 1px solid var(--border-soft) !important;
+  box-shadow: 0 26px 58px rgba(7, 35, 12, 0.24) !important;
+  overflow: hidden;
+}
+
+.modal-header {
+  border-bottom: 1px solid var(--border-soft);
+  padding: 1.1rem 1.4rem;
+}
+
+.modal-body {
+  padding: 1.35rem 1.4rem;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--border-soft);
+  padding: 0.95rem 1.4rem;
+}
+
+.nav-tabs {
+  border-bottom: 2px solid var(--green-100);
+  gap: 6px;
+}
+
+.nav-tabs .nav-link {
+  color: var(--text-muted);
+  font-weight: 600;
+  border: none !important;
+  border-radius: 10px 10px 0 0;
+  padding: 0.6rem 1rem;
+  position: relative;
+  transition: var(--transition-fast);
+}
+
+.nav-tabs .nav-link:hover {
+  color: var(--green-800);
+  background-color: var(--green-50);
+}
+
+.nav-tabs .nav-link.active {
+  color: var(--green-800) !important;
+  background-color: var(--green-50) !important;
+}
+
+.nav-tabs .nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -2px;
+  height: 3px;
+  border-radius: 99px;
+  background: linear-gradient(90deg, var(--green-600), var(--green-800));
+}
+
+/* Thanh tiến trình đơn hàng 4 bước có đường nối trực quan */
+.order-progress {
+  position: relative;
+  padding: 8px 0;
+  z-index: 1;
+}
+
+.order-progress::before {
+  content: "";
+  position: absolute;
+  top: 26px;
+  left: 12%;
+  right: 12%;
+  height: 3px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  z-index: -1;
+}
+
+.order-progress .step {
+  flex: 1;
+  color: #94a3b8;
+  font-weight: 600;
+  font-size: 0.82rem;
+  position: relative;
+}
+
+.order-progress .step .step-icon {
+  width: 38px;
+  height: 38px;
+  margin: 0 auto 6px;
+  border-radius: 50%;
+  background: #e9ecef;
+  border: 3px solid #ffffff;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.08);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: var(--transition-base);
+}
+
+.order-progress .step.active {
+  color: var(--green-800);
+}
+
+.order-progress .step.active .step-icon {
+  background: linear-gradient(135deg, var(--green-600), var(--green-800));
+  color: #ffffff;
+  box-shadow: 0 5px 14px rgba(27, 94, 32, 0.34);
+  transform: scale(1.06);
+}
+
+/* ==========================================================================
+   10. TRANG GIỚI THIỆU & HƯỚNG DẪN MUA HÀNG THEO BƯỚC
+   ========================================================================== */
+
+.about-page-enter {
+  animation: aboutFadeIn 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes aboutFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.about-stat-card {
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid rgba(46, 125, 50, 0.16);
+  border-radius: 18px;
+  box-shadow: var(--shadow-xs);
+  transition: var(--transition-base);
+}
+
+.about-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-soft);
+  border-color: var(--green-500);
+}
+
+.guide-feature-card {
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-soft);
+  border-radius: 20px;
+  transition: var(--transition-base);
+}
+
+.guide-feature-card:hover {
+  background: #ffffff;
+  transform: translateY(-5px);
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-soft);
+}
+
+.guide-icon-circle {
+  width: 56px;
+  height: 56px;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--green-100) 0%, var(--green-200) 100%);
+  color: var(--green-800);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.buy-step-card {
+  background: linear-gradient(180deg, #ffffff 0%, var(--green-50) 100%);
+  border: 1.5px solid rgba(46, 125, 50, 0.16);
+  border-radius: 22px;
+  box-shadow: var(--shadow-xs);
+  position: relative;
+  transition: var(--transition-base);
+}
+
+.buy-step-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--green-600);
+  box-shadow: var(--shadow-md);
+}
+
+.buy-step-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 14px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--green-700) 0%, var(--green-900) 100%);
+  box-shadow: 0 4px 10px rgba(27, 94, 32, 0.24);
+}
+
+/* ==========================================================================
+   11. CHÂN TRANG (FOOTER)
+   ========================================================================== */
+
+footer {
+  background: linear-gradient(180deg, #ffffff 0%, var(--green-50) 100%);
+  border-top: 1.5px solid var(--border-soft);
+}
+
+/* ==========================================================================
+   12. ĐỊNH DẠNG IN HÓA ĐƠN & PHIẾU KHO (@MEDIA PRINT)
+   ========================================================================== */
+
+@media print {
+  body {
+    background: #ffffff !important;
+  }
+
+  body * {
+    visibility: hidden;
+  }
+
+  #printableArea,
+  #printableArea * {
+    visibility: visible;
+  }
+
+  #printableArea {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    background: #ffffff !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
+
+/* ==========================================================================
+   13. TƯƠNG THÍCH ĐA THIẾT BỊ (RESPONSIVE BREAKPOINTS)
+   ========================================================================== */
+
+/* Tối ưu Navbar không bị xuống dòng trên màn hình Laptop 1024px - 1399px */
+@media (min-width: 992px) and (max-width: 1399.98px) {
+  .brand-title {
+    font-size: 0.98rem !important;
+  }
+
+  .navbar .nav-link {
+    padding: 0.42rem 0.56rem !important;
+    font-size: 0.86rem;
+  }
+
+  .btn-cart-nav {
+    padding: 5px 10px;
+    font-size: 0.84rem;
+    gap: 6px;
+  }
+
+  .navbar .btn {
+    padding-left: 0.68rem;
+    padding-right: 0.68rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* Máy tính bảng */
+@media (max-width: 991.98px) {
+  .navbar .nav-link::after {
+    display: none;
+  }
+
+  .navbar-collapse {
+    padding-top: 0.75rem;
+  }
+
+  .hero-banner {
+    border-radius: 22px;
+  }
+}
+
+/* Điện thoại di động */
+@media (max-width: 768px) {
+  .topbar {
+    font-size: 0.76rem;
+    line-height: 1.45;
+  }
+
+  .hero-title {
+    font-size: 1.55rem;
+  }
+
+  .hero-img {
+    max-height: 220px;
+  }
+
+  .product-img {
+    height: 185px;
+  }
+
+  .section-card,
+  .flash-sale-box,
+  .budget-planner-box {
+    border-radius: 20px;
+  }
+
+  .floating-cart-pill {
+    bottom: 16px;
+    right: 16px;
+    padding: 8px 15px 8px 10px;
+    gap: 10px;
+  }
+
+  .floating-cart-icon {
+    width: 38px;
+    height: 38px;
+    font-size: 1rem;
+  }
+
+  .social-proof-popup {
+    left: 12px;
+    right: 12px;
+    bottom: 80px;
+    max-width: none;
+  }
+
+  .order-progress::before {
+    top: 23px;
+  }
+
+  .order-progress .step .step-icon {
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
+  }
+}
+
+/* Tôn trọng thiết lập giảm chuyển động của hệ điều hành */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
