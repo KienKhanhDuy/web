@@ -35,13 +35,116 @@
   <nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm sticky-top">
     <div class="container">
       <a class="navbar-brand d-flex align-items-center gap-2 text-decoration-none" href="#home" @click.prevent="navigateTo('home')">
-        <svg width="45" height="45" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <circle cx="50" cy="50" r="48" fill="#1B5E20" stroke="#81C784" stroke-width="3"/>
-          <path d="M50 22C50 22 30 35 30 55C30 68 40 78 50 78C60 78 70 68 70 55C70 35 50 22 50 22Z" fill="#66BB6A"/>
-          <path d="M50 35V65" stroke="#E8F5E9" stroke-width="4" stroke-linecap="round"/>
-          <path d="M50 45L40 52" stroke="#E8F5E9" stroke-width="3" stroke-linecap="round"/>
-          <path d="M50 55L60 60" stroke="#E8F5E9" stroke-width="3" stroke-linecap="round"/>
-        </svg>
+        <svg width="58" height="58" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="hsGold" x1="20" y1="15" x2="200" y2="205" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F6DC77"/>
+      <stop offset="50%" stop-color="#D4A63B"/>
+      <stop offset="100%" stop-color="#A6761F"/>
+    </linearGradient>
+    <radialGradient id="hsBgGreen" cx="50%" cy="42%" r="60%">
+      <stop offset="0%" stop-color="#2E7D32"/>
+      <stop offset="70%" stop-color="#1B5E20"/>
+      <stop offset="100%" stop-color="#0E3D15"/>
+    </radialGradient>
+    <linearGradient id="hsLeafGrad" x1="110" y1="52" x2="110" y2="142" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#DCFCE7"/>
+      <stop offset="55%" stop-color="#86EFAC"/>
+      <stop offset="100%" stop-color="#4ADE80"/>
+    </linearGradient>
+    <linearGradient id="hsRibbonGrad" x1="25" y1="150" x2="195" y2="195" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#14532D"/>
+      <stop offset="50%" stop-color="#1B5E20"/>
+      <stop offset="100%" stop-color="#0D3B14"/>
+    </linearGradient>
+    <clipPath id="hsInnerClip">
+      <circle cx="110" cy="110" r="61"/>
+    </clipPath>
+    <path id="hsTopTextArc" d="M 38,110 A 72,72 0 0,1 182,110"/>
+    <path id="hsBottomTextArc" d="M 42,165 A 105,105 0 0,0 178,165"/>
+  </defs>
+
+  <circle cx="110" cy="110" r="103" fill="#FFFFFF" stroke="url(#hsGold)" stroke-width="5"/>
+  <circle cx="110" cy="110" r="97" fill="none" stroke="#1B5E20" stroke-width="3"/>
+
+  <text fill="url(#hsGold)" font-family="'Be Vietnam Pro', 'Segoe UI', sans-serif" font-size="18.5" font-weight="800" letter-spacing="2">
+    <textPath href="#hsTopTextArc" startOffset="50%" text-anchor="middle">HƯƠNG SẮC</textPath>
+  </text>
+
+  <polygon points="31.2,100.5 32.2,103.1 35.0,103.3 32.8,105.0 33.6,107.7 31.2,106.2 28.8,107.7 29.6,105.0 27.4,103.3 30.2,103.1" fill="#D4A63B"/>
+  <polygon points="32.2,119.5 33.3,122.2 36.2,122.4 33.9,124.3 34.7,127.1 32.2,125.5 29.7,127.1 30.5,124.3 28.2,122.4 31.1,122.2" fill="#1B5E20"/>
+  <polygon points="188.8,100.5 189.8,103.1 192.6,103.3 190.4,105.0 191.2,107.7 188.8,106.2 186.4,107.7 187.2,105.0 185.0,103.3 187.8,103.1" fill="#D4A63B"/>
+  <polygon points="187.8,119.5 188.9,122.2 191.8,122.4 189.5,124.3 190.3,127.1 187.8,125.5 185.3,127.1 186.1,124.3 183.8,122.4 186.7,122.2" fill="#1B5E20"/>
+
+  <g fill="#2E7D32">
+    <path d="M 38,144 C 33,138 30,134 32,130 C 37,132 40,137 38,144 Z"/>
+    <path d="M 42,147 C 41,140 43,134 47,133 C 48,139 46,144 42,147 Z"/>
+    <path d="M 182,144 C 187,138 190,134 188,130 C 183,132 180,137 182,144 Z"/>
+    <path d="M 178,147 C 179,140 177,134 173,133 C 172,139 174,144 178,147 Z"/>
+  </g>
+
+  <circle cx="110" cy="110" r="65" fill="url(#hsBgGreen)" stroke="url(#hsGold)" stroke-width="3.2"/>
+
+  <g clip-path="url(#hsInnerClip)">
+    <path d="M 73,144 C 58,124 58,86 84,68" stroke="#E5B94C" stroke-width="2" stroke-linecap="round" fill="none"/>
+    <path d="M 147,144 C 162,124 162,86 136,68" stroke="#E5B94C" stroke-width="2" stroke-linecap="round" fill="none"/>
+
+    <g fill="#F4C95D">
+      <ellipse cx="61.0" cy="124.1" rx="4.5" ry="2.1" transform="rotate(49 61.0 124.1)"/>
+      <ellipse cx="67.0" cy="119.1" rx="4.2" ry="1.9" transform="rotate(109 67.0 119.1)"/>
+      <ellipse cx="59.2" cy="114.4" rx="4.5" ry="2.1" transform="rotate(60 59.2 114.4)"/>
+      <ellipse cx="66.0" cy="110.8" rx="4.2" ry="1.9" transform="rotate(120 66.0 110.8)"/>
+      <ellipse cx="59.3" cy="104.7" rx="4.5" ry="2.1" transform="rotate(71 59.3 104.7)"/>
+      <ellipse cx="66.7" cy="102.4" rx="4.2" ry="1.9" transform="rotate(131 66.7 102.4)"/>
+      <ellipse cx="61.2" cy="95.1" rx="4.5" ry="2.1" transform="rotate(82 61.2 95.1)"/>
+      <ellipse cx="68.9" cy="94.2" rx="4.2" ry="1.9" transform="rotate(142 68.9 94.2)"/>
+      <ellipse cx="65.0" cy="86.1" rx="4.5" ry="2.1" transform="rotate(93 65.0 86.1)"/>
+      <ellipse cx="72.7" cy="86.7" rx="4.2" ry="1.9" transform="rotate(153 72.7 86.7)"/>
+      <ellipse cx="70.4" cy="77.9" rx="4.5" ry="2.1" transform="rotate(104 70.4 77.9)"/>
+      <ellipse cx="77.8" cy="80.0" rx="4.2" ry="1.9" transform="rotate(164 77.8 80.0)"/>
+      <ellipse cx="77.2" cy="70.9" rx="4.5" ry="2.1" transform="rotate(115 77.2 70.9)"/>
+      <ellipse cx="84.1" cy="74.4" rx="4.2" ry="1.9" transform="rotate(175 84.1 74.4)"/>
+
+      <ellipse cx="159.0" cy="124.1" rx="4.5" ry="2.1" transform="rotate(-49 159.0 124.1)"/>
+      <ellipse cx="153.0" cy="119.1" rx="4.2" ry="1.9" transform="rotate(-109 153.0 119.1)"/>
+      <ellipse cx="160.8" cy="114.4" rx="4.5" ry="2.1" transform="rotate(-60 160.8 114.4)"/>
+      <ellipse cx="154.0" cy="110.8" rx="4.2" ry="1.9" transform="rotate(-120 154.0 110.8)"/>
+      <ellipse cx="160.7" cy="104.7" rx="4.5" ry="2.1" transform="rotate(-71 160.7 104.7)"/>
+      <ellipse cx="153.3" cy="102.4" rx="4.2" ry="1.9" transform="rotate(-131 153.3 102.4)"/>
+      <ellipse cx="158.8" cy="95.1" rx="4.5" ry="2.1" transform="rotate(-82 158.8 95.1)"/>
+      <ellipse cx="151.1" cy="94.2" rx="4.2" ry="1.9" transform="rotate(-142 151.1 94.2)"/>
+      <ellipse cx="155.0" cy="86.1" rx="4.5" ry="2.1" transform="rotate(-93 155.0 86.1)"/>
+      <ellipse cx="147.3" cy="86.7" rx="4.2" ry="1.9" transform="rotate(-153 147.3 86.7)"/>
+      <ellipse cx="149.6" cy="77.9" rx="4.5" ry="2.1" transform="rotate(-104 149.6 77.9)"/>
+      <ellipse cx="142.2" cy="80.0" rx="4.2" ry="1.9" transform="rotate(-164 142.2 80.0)"/>
+      <ellipse cx="142.8" cy="70.9" rx="4.5" ry="2.1" transform="rotate(-115 142.8 70.9)"/>
+      <ellipse cx="135.9" cy="74.4" rx="4.2" ry="1.9" transform="rotate(-175 135.9 74.4)"/>
+    </g>
+
+    <path d="M 110,55 C 110,55 81,76 81,106 C 81,125 94,138 110,139 C 126,138 139,125 139,106 C 139,76 110,55 110,55 Z" fill="url(#hsLeafGrad)"/>
+    <path d="M 110,55 C 110,55 139,76 139,106 C 139,125 126,138 110,139 Z" fill="#1B5E20" opacity="0.16"/>
+    <path d="M 110,68 L 110,147" stroke="#14532D" stroke-width="3.6" stroke-linecap="round"/>
+    <path d="M 110,87 C 102,83 96,79 92,75" stroke="#14532D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M 110,93 C 118,89 124,85 128,80" stroke="#14532D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+    <path d="M 110,108 C 99,103 92,98 87,92" stroke="#14532D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M 110,114 C 121,109 128,104 133,97" stroke="#14532D" stroke-width="2.6" stroke-linecap="round" fill="none"/>
+    <path d="M 110,128 C 100,124 93,119 89,113" stroke="#14532D" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+
+    <path d="M 46,144 Q 78,131 110,147 T 174,144 L 174,176 L 46,176 Z" fill="#A7F3D0"/>
+    <path d="M 46,151 Q 78,139 110,154 T 174,151 L 174,176 L 46,176 Z" fill="#1B5E20"/>
+    <path d="M 46,156 Q 78,145 110,159 T 174,156 L 174,176 L 46,176 Z" fill="#6EE7B7"/>
+    <path d="M 46,162 Q 78,152 110,165 T 174,162 L 174,176 L 46,176 Z" fill="#C49245"/>
+  </g>
+
+  <path d="M 22,155 L 48,150 L 54,185 L 20,180 L 31,168 Z" fill="#0D3B14" stroke="url(#hsGold)" stroke-width="2.4" stroke-linejoin="round"/>
+  <path d="M 198,155 L 172,150 L 166,185 L 200,180 L 189,168 Z" fill="#0D3B14" stroke="url(#hsGold)" stroke-width="2.4" stroke-linejoin="round"/>
+
+  <path d="M 38,144 C 76,176 144,176 182,144 L 177,178 C 138,208 82,208 43,178 Z" fill="url(#hsRibbonGrad)" stroke="url(#hsGold)" stroke-width="3" stroke-linejoin="round"/>
+
+  <text fill="#FDE68A" font-family="'Be Vietnam Pro', 'Segoe UI', sans-serif" font-size="18" font-weight="800" letter-spacing="1.6">
+    <textPath href="#hsBottomTextArc" startOffset="50%" text-anchor="middle">ĐẤT PHÙ SA</textPath>
+  </text>
+</svg>
         <div class="d-flex flex-column">
           <span class="fw-bold fs-5 lh-1 brand-title">HƯƠNG SẮC ĐẤT PHÙ SA</span>
           <small class="fw-bold brand-subtitle">NÔNG SẢN XANH - SẠCH</small>
@@ -168,17 +271,6 @@
 
   <!-- ==================== GIAO DIỆN CỬA HÀNG ==================== -->
   <div v-if="viewMode === 'store'">
-
-    <div v-if="isAdmin" class="container mt-3">
-      <div class="alert alert-warning border-warning d-flex flex-wrap justify-content-between align-items-center py-2 px-3 rounded-4 shadow-sm mb-0 gap-2">
-        <div class="small fw-semibold text-dark">
-          <i class="fa-solid fa-user-shield me-2"></i>Bạn đang đăng nhập với quyền <strong>Quản trị viên (Admin)</strong>. Chức năng mua hàng đã được khóa — bạn có thể bấm trực tiếp vào từng sản phẩm để chỉnh sửa hoặc nhập kho!
-        </div>
-        <button class="btn btn-dark btn-sm fw-bold" @click="viewMode = 'admin'">
-          <i class="fa-solid fa-sliders me-1"></i>Mở Trang Quản Trị
-        </button>
-      </div>
-    </div>
 
     <!-- ===== TRANG CHỦ & CÁC PHÂN KHU MUA SẮM ===== -->
     <div v-show="activeNav !== 'about'" id="home">
