@@ -11,21 +11,6 @@ const SECRET_ADMIN = {
   locked: false
 };
 
-const INITIAL_CUSTOMERS = [
-  { name: 'Trương Thế Cường', username: 'thecuong', email: 'thecuong.tv@gmail.com', phone: '0912345101', address: 'Hưng Mỹ, TP. Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Nguyễn Phương Quỳnh', username: 'phuongquynh', email: 'phuongquynh.vl@gmail.com', phone: '0912345102', address: 'Hưng Mỹ, TP. Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Đoàn Thị Như Phương', username: 'nhuphuong', email: 'nhuphuong.tv@gmail.com', phone: '0912345103', address: 'Hưng Mỹ, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Cao Ngọc Phương Anh', username: 'phuonganh', email: 'phuonganh.bt@gmail.com', phone: '0912345104', address: 'Cầu Kè, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Nguyễn Vũ Mai Phương', username: 'maiphuong', email: 'maiphuong.ct@gmail.com', phone: '0912345105', address: 'Ninh Kiều, Cần Thơ', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Lâm Hoàng Khang', username: 'hoangkhang', email: 'hoangkhang@gmail.com', phone: '0939112206', address: 'Bình Minh, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Võ Ngọc Minh Thư', username: 'minhthu', email: 'minhthu@gmail.com', phone: '0939112207', address: 'Châu Thành, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Huỳnh Tấn Phát', username: 'tanphat', email: 'tanphat@gmail.com', phone: '0939112208', address: 'TP. Sóc Trăng', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Bùi Thảo Vy', username: 'thaovy', email: 'thaovy@gmail.com', phone: '0939112209', address: 'Tam Bình, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Đặng Quốc Huy', username: 'quochuy', email: 'quochuy@gmail.com', phone: '0939112210', address: 'Chợ Lách, Bến Tre', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Phan Thanh Trúc', username: 'thanhtruc', email: 'thanhtruc@gmail.com', phone: '0939112211', address: 'Trà Cú, Vĩnh Long', password: 'User@123', role: 'customer', locked: false },
-  { name: 'Trịnh Gia Bảo', username: 'giabao', email: 'giabao@gmail.com', phone: '0939112212', address: 'Long Hồ, Vĩnh Long', password: 'User@123', role: 'customer', locked: false }
-];
-
 const DEFAULT_SUPPLIERS = [
   { id: 'NCC01', name: 'HTX Nông Sản Xanh Trà Vinh', phone: '02943855123', location: 'Châu Thành - Trà Vinh', mainCrop: 'Dưa hấu lưới, Đậu bắp hữu cơ, Cốm dẹp' },
   { id: 'NCC02', name: 'Nhà Vườn Sinh Thái Vĩnh Long', phone: '02703822456', location: 'Bình Minh - Vĩnh Long', mainCrop: 'Thanh trà ngọt, Nhãn Ido, Khoai lang mật' },
@@ -47,109 +32,7 @@ const DEFAULT_LOGS = [
     productName: 'Thanh Trà Ngọt Vĩnh Long', unit: 'kg', qtyChange: 45, newStock: 40,
     totalCost: 1575000, supplier: 'Nhà Vườn Sinh Thái Vĩnh Long',
     note: 'Nhập thanh trà chín cây đầu mùa', actor: 'Kiên Khánh Duy'
-  },
-  {
-    id: 'PK88205', time: '12/11/2026, 09:15:00', type: 'EXPORT',
-    productName: 'Dừa Sáp Cầu Kè Loại 1', unit: 'trái', qtyChange: -2, newStock: 18,
-    totalCost: 270000, supplier: 'Cao Ngọc Phương Anh',
-    note: 'Xuất bán theo đơn #DH100104', actor: 'Hệ thống'
-  },
-  {
-    id: 'PK88206', time: '14/11/2026, 10:20:00', type: 'EXPORT',
-    productName: 'Sầu Riêng Ri6 Cái Mơn', unit: 'kg', qtyChange: -3, newStock: 20,
-    totalCost: 345000, supplier: 'Đặng Quốc Huy',
-    note: 'Xuất bán theo đơn #DH100110', actor: 'Hệ thống'
   }
-];
-
-const INITIAL_ORDERS = [
-  {
-    id: 'DH100101', userId: 'thecuong',
-    customer: { name: 'Trương Thế Cường', phone: '0912345101', address: 'Hưng Mỹ, TP. Vĩnh Long', payment: 'COD', note: 'Giao giờ hành chính giúp mình' },
-    items: [{ id: 1, name: 'Dưa Hấu Lưới Hoàng Kim', price: 45000, unit: 'kg', quantity: 4, image: 'https://tse3.mm.bing.net/th/id/OIP.geZuar83XzfBOWf-653TQQHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' }],
-    freeGift: null, shippingFee: 0, total: 180000, status: 'Hoàn thành', createdAt: '10/11/2026, 08:30:00'
-  },
-  {
-    id: 'DH100102', userId: 'phuongquynh',
-    customer: { name: 'Nguyễn Phương Quỳnh', phone: '0912345102', address: 'Hưng Mỹ, TP. Vĩnh Long', payment: 'BANK', note: 'Chọn xoài chín ngọt đều nhé shop' },
-    items: [{ id: 4, name: 'Xoài Cát Hòa Lộc', price: 65000, unit: 'kg', quantity: 3, image: 'https://tse4.mm.bing.net/th/id/OIP.rSKXx7QHAKQpq9VuPgoZlgHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' }],
-    freeGift: null, shippingFee: 0, total: 195000, status: 'Hoàn thành', createdAt: '11/11/2026, 09:15:00'
-  },
-  {
-    id: 'DH100103', userId: 'nhuphuong',
-    customer: { name: 'Đoàn Thị Như Phương', phone: '0912345103', address: 'Hưng Mỹ, Vĩnh Long', payment: 'COD', note: 'Thanh trà đóng hộp cẩn thận giúp mình' },
-    items: [{ id: 24, name: 'Thanh Trà Ngọt Vĩnh Long', price: 50000, unit: 'kg', quantity: 3, image: 'https://media.vietravel.com/images/Content/mua-thanh-tra-dac-san-vinh-long-3.png' }],
-    freeGift: null, shippingFee: 0, total: 150000, status: 'Hoàn thành', createdAt: '11/11/2026, 14:20:00'
-  },
-  {
-    id: 'DH100104', userId: 'phuonganh',
-    customer: { name: 'Cao Ngọc Phương Anh', phone: '0912345104', address: 'Cầu Kè, Vĩnh Long', payment: 'BANK', note: 'Chọn trái dừa sáp dày cơm làm quà biếu' },
-    items: [{ id: 27, name: 'Dừa Sáp Cầu Kè Loại 1', price: 135000, unit: 'trái', quantity: 2, image: 'https://ik.imagekit.io/tvlk/blog/2024/10/dua-sap-4-1024x682.jpeg?tr=q-70,c-at_max,w-500,h-300,dpr-2' }],
-    freeGift: null, shippingFee: 0, total: 270000, status: 'Hoàn thành', createdAt: '12/11/2026, 09:15:00'
-  },
-  {
-    id: 'DH100105', userId: 'maiphuong',
-    customer: { name: 'Nguyễn Vũ Mai Phương', phone: '0912345105', address: 'Ninh Kiều, Cần Thơ', payment: 'COD', note: 'Giao buổi sáng trước 11h' },
-    items: [{ id: 11, name: 'Bưởi Da Xanh Ruột Hồng', price: 55000, unit: 'kg', quantity: 4, image: 'https://tse1.mm.bing.net/th/id/OIP.iByFF4Vnl0SloZVqoSwi3wHaHZ?r=0&rs=1&pid=ImgDetMain&o=7&rm=3' }],
-    freeGift: null, shippingFee: 0, total: 220000, status: 'Hoàn thành', createdAt: '12/11/2026, 16:05:00'
-  },
-  {
-    id: 'DH100106', userId: 'hoangkhang',
-    customer: { name: 'Lâm Hoàng Khang', phone: '0939112206', address: 'Bình Minh, Vĩnh Long', payment: 'COD', note: 'Rau cần tây tươi để ép nước' },
-    items: [{ id: 2, name: 'Rau Cần Tây Organic', price: 28000, unit: 'bó 500g', quantity: 5, image: 'https://sieuthivivo.com/wp-content/uploads/2020/11/can-tay-organic.jpg' }],
-    freeGift: null, shippingFee: 15000, total: 155000, status: 'Hoàn thành', createdAt: '13/11/2026, 07:45:00'
-  },
-  {
-    id: 'DH100107', userId: 'minhthu',
-    customer: { name: 'Võ Ngọc Minh Thư', phone: '0939112207', address: 'Châu Thành, Vĩnh Long', payment: 'COD', note: 'Nấm tươi nấu lẩu chay' },
-    items: [{ id: 10, name: 'Nấm Bào Ngư Xám Tươi', price: 30000, unit: 'túi 300g', quantity: 5, image: 'https://namduoclinhchi.com/wp-content/uploads/2021/02/nam-bao-ngu-nhat-3-2048x2048.jpg' }],
-    freeGift: null, shippingFee: 0, total: 150000, status: 'Hoàn thành', createdAt: '13/11/2026, 10:30:00'
-  },
-  {
-    id: 'DH100108', userId: 'tanphat',
-    customer: { name: 'Huỳnh Tấn Phát', phone: '0939112208', address: 'TP. Sóc Trăng', payment: 'BANK', note: 'Đặt 2 túi gạo ST25 cho gia đình' },
-    items: [{ id: 43, name: 'Gạo ST25 Đặc Sản Sóc Trăng', price: 185000, unit: 'túi 5kg', quantity: 2, image: 'https://product.hstatic.net/1000141988/product/gao_st25_soc_trang_-_tui_5kg_dc3f41b72ebd44bd893555adf14f092e_master.png' }],
-    freeGift: '01 Bó Hành Lá & Ngò Rí Hữu Cơ', shippingFee: 0, total: 370000, status: 'Hoàn thành', createdAt: '13/11/2026, 15:10:00'
-  },
-  {
-    id: 'DH100109', userId: 'thaovy',
-    customer: { name: 'Bùi Thảo Vy', phone: '0939112209', address: 'Tam Bình, Vĩnh Long', payment: 'COD', note: 'Cà chua cherry làm salad' },
-    items: [{ id: 9, name: 'Cà Chua Cherry Đà Lạt', price: 35000, unit: 'hộp 500g', quantity: 4, image: 'https://farm24h.vn/wp-content/uploads/2020/03/CACHUACHERRYVANG-1-1.jpg' }],
-    freeGift: null, shippingFee: 15000, total: 155000, status: 'Hoàn thành', createdAt: '14/11/2026, 08:20:00'
-  },
-  {
-    id: 'DH100110', userId: 'quochuy',
-    customer: { name: 'Đặng Quốc Huy', phone: '0939112210', address: 'Chợ Lách, Bến Tre', payment: 'BANK', note: 'Khui sẵn múi đóng hộp kín giúp mình' },
-    items: [{ id: 31, name: 'Sầu Riêng Ri6 Cái Mơn', price: 115000, unit: 'kg', quantity: 3, image: 'https://trangtop.com/wp-content/uploads/2023/05/vuon-sau-rieng-can-tho-2.jpg' }],
-    freeGift: '01 Bó Hành Lá & Ngò Rí Hữu Cơ', shippingFee: 0, total: 345000, status: 'Hoàn thành', createdAt: '14/11/2026, 10:20:00'
-  },
-  {
-    id: 'DH100111', userId: 'thanhtruc',
-    customer: { name: 'Phan Thanh Trúc', phone: '0939112211', address: 'Trà Cú, Vĩnh Long', payment: 'COD', note: 'Giao nhanh trong buổi chiều nhé' },
-    items: [{ id: 18, name: 'Nấm Mối Đen', price: 110000, unit: 'túi 300g', quantity: 2, image: 'https://th.bing.com/th/id/OIP.KSiSfM_ZGensb-P6DPJjUgHaHa?r=0&o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3' }],
-    freeGift: null, shippingFee: 0, total: 220000, status: 'Hoàn thành', createdAt: '14/11/2026, 13:50:00'
-  },
-  {
-    id: 'DH100112', userId: 'giabao',
-    customer: { name: 'Trịnh Gia Bảo', phone: '0939112212', address: 'Long Hồ, Vĩnh Long', payment: 'COD', note: 'Chọn cam mọng nước vắt cho bé uống' },
-    items: [{ id: 25, name: 'Cam Sành Tam Bình', price: 20000, unit: 'kg', quantity: 8, image: 'https://product.hstatic.net/1000288770/product/trai_cam_sanh_tam_binh_tuoi_nguyen_trai_-_kg_1_e378feee01e14319a613e1039a362166_master.jpg' }],
-    freeGift: null, shippingFee: 0, total: 160000, status: 'Hoàn thành', createdAt: '14/11/2026, 16:40:00'
-  }
-];
-
-const DEFAULT_REVIEWS = [
-  { id: 101, productId: 1, username: 'thecuong', userName: 'Trương Thế Cường', rating: 5, comment: 'Dưa lưới Trà Vinh vỏ mỏng, ruột vàng giòn ngọt lắm, đóng gói rất kỹ!', date: '10/11/2026', verified: true },
-  { id: 102, productId: 4, username: 'phuongquynh', userName: 'Nguyễn Phương Quỳnh', rating: 5, comment: 'Xoài Cát Hòa Lộc chín thơm lừng, thịt dày ngọt đậm không chút xơ nào.', date: '11/11/2026', verified: true },
-  { id: 103, productId: 24, username: 'nhuphuong', userName: 'Đoàn Thị Như Phương', rating: 5, comment: 'Thanh trà ngọt Vĩnh Long trái tươi rói, vị chua ngọt thanh mát đúng chuẩn.', date: '11/11/2026', verified: true },
-  { id: 104, productId: 27, username: 'phuonganh', userName: 'Cao Ngọc Phương Anh', rating: 5, comment: 'Dừa sáp Cầu Kè cơm dày dẻo quánh, dầm sữa đá cả nhà mình ai cũng thích!', date: '12/11/2026', verified: true },
-  { id: 105, productId: 11, username: 'maiphuong', userName: 'Nguyễn Vũ Mai Phương', rating: 5, comment: 'Bưởi da xanh ruột hồng mọng nước, ngọt thanh không bị the đắng, rất đáng tiền.', date: '12/11/2026', verified: true },
-  { id: 106, productId: 2, username: 'hoangkhang', userName: 'Lâm Hoàng Khang', rating: 5, comment: 'Cần tây Organic tươi non mọng nước, mua về ép nước uống mỗi sáng rất yên tâm.', date: '13/11/2026', verified: true },
-  { id: 107, productId: 10, username: 'minhthu', userName: 'Võ Ngọc Minh Thư', rating: 5, comment: 'Nấm bào ngư xám thu hoạch trong ngày nên tai nấm trắng sạch, xào ngọt tự nhiên.', date: '13/11/2026', verified: true },
-  { id: 108, productId: 43, username: 'tanphat', userName: 'Huỳnh Tấn Phát', rating: 5, comment: 'Gạo ST25 Sóc Trăng nấu lên dẻo mềm, thơm mùi lá dứa khắp cả gian bếp.', date: '13/11/2026', verified: true },
-  { id: 109, productId: 9, username: 'thaovy', userName: 'Bùi Thảo Vy', rating: 4, comment: 'Cà chua cherry giòn ngọt, trái đều đẹp, trộn salad ăn cực kỳ bắt miệng.', date: '14/11/2026', verified: true },
-  { id: 110, productId: 31, username: 'quochuy', userName: 'Đặng Quốc Huy', rating: 5, comment: 'Sầu riêng Ri6 Cái Mơn cơm vàng hạt lép, béo ngậy thơm nức mũi.', date: '14/11/2026', verified: true },
-  { id: 111, productId: 18, username: 'thanhtruc', userName: 'Phan Thanh Trúc', rating: 5, comment: 'Nấm mối đen giòn sần sật, nấu cháo hay xào tỏi đều ngon xuất sắc.', date: '14/11/2026', verified: true },
-  { id: 112, productId: 25, username: 'giabao', userName: 'Trịnh Gia Bảo', rating: 5, comment: 'Cam sành Tam Bình vỏ mỏng nhiều nước, vắt nước uống giải nhiệt quá tuyệt.', date: '14/11/2026', verified: true }
 ];
 
 function safeReadStorage(storage, key, fallback) {
@@ -230,9 +113,305 @@ function getProductSearchScore(item, rawQuery) {
     return nameScore * 10 + metaScore * 3 + supplierScore;
   }
 
-  // Hỗ trợ tìm kết hợp nhiều trường (VD: "dừa trà vinh", "nấm đà lạt")
   const combined = `${item.name || ''} ${item.origin || ''} ${item.category || ''} ${item.badge || ''} ${item.supplier || ''}`;
   return matchVietnameseField(combined, q) > 0 ? 1 : 0;
+}
+
+function escapeXmlValue(val) {
+  return String(val === null || val === undefined ? '' : val)
+    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F]/g, '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+}
+
+function getExcelColLetter(idx) {
+  let res = '';
+  let n = idx + 1;
+  while (n > 0) {
+    const rem = (n - 1) % 26;
+    res = String.fromCharCode(65 + rem) + res;
+    n = Math.floor((n - 1) / 26);
+  }
+  return res;
+}
+
+function createStoredZipBytes(entries) {
+  const encoder = new TextEncoder();
+  const crcTable = new Uint32Array(256);
+  for (let n = 0; n < 256; n++) {
+    let c = n;
+    for (let k = 0; k < 8; k++) {
+      c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
+    }
+    crcTable[n] = c >>> 0;
+  }
+
+  const calcCrc32 = (bytes) => {
+    let crc = 0xffffffff;
+    for (let i = 0; i < bytes.length; i++) {
+      crc = crcTable[(crc ^ bytes[i]) & 0xff] ^ (crc >>> 8);
+    }
+    return (crc ^ 0xffffffff) >>> 0;
+  };
+
+  const now = new Date();
+  const dosTime = ((now.getHours() & 0x1f) << 11) | ((now.getMinutes() & 0x3f) << 5) | ((now.getSeconds() >> 1) & 0x1f);
+  const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 0x7f) << 9) | (((now.getMonth() + 1) & 0x0f) << 5) | (now.getDate() & 0x1f);
+
+  const localChunks = [];
+  const centralChunks = [];
+  let offset = 0;
+
+  entries.forEach(({ name, content }) => {
+    const nameBytes = encoder.encode(name);
+    const dataBytes = encoder.encode(content);
+    const crc = calcCrc32(dataBytes);
+    const size = dataBytes.length;
+
+    const localHeader = new Uint8Array(30 + nameBytes.length);
+    const lv = new DataView(localHeader.buffer);
+    lv.setUint32(0, 0x04034b50, true);
+    lv.setUint16(4, 20, true);
+    lv.setUint16(6, 0x0800, true);
+    lv.setUint16(8, 0, true);
+    lv.setUint16(10, dosTime, true);
+    lv.setUint16(12, dosDate, true);
+    lv.setUint32(14, crc, true);
+    lv.setUint32(18, size, true);
+    lv.setUint32(22, size, true);
+    lv.setUint16(26, nameBytes.length, true);
+    lv.setUint16(28, 0, true);
+    localHeader.set(nameBytes, 30);
+
+    localChunks.push(localHeader, dataBytes);
+
+    const centralHeader = new Uint8Array(46 + nameBytes.length);
+    const cv = new DataView(centralHeader.buffer);
+    cv.setUint32(0, 0x02014b50, true);
+    cv.setUint16(4, 20, true);
+    cv.setUint16(6, 20, true);
+    cv.setUint16(8, 0x0800, true);
+    cv.setUint16(10, 0, true);
+    cv.setUint16(12, dosTime, true);
+    cv.setUint16(14, dosDate, true);
+    cv.setUint32(16, crc, true);
+    cv.setUint32(20, size, true);
+    cv.setUint32(24, size, true);
+    cv.setUint16(28, nameBytes.length, true);
+    cv.setUint16(30, 0, true);
+    cv.setUint16(32, 0, true);
+    cv.setUint16(34, 0, true);
+    cv.setUint16(36, 0, true);
+    cv.setUint32(38, 0, true);
+    cv.setUint32(42, offset, true);
+    centralHeader.set(nameBytes, 46);
+
+    centralChunks.push(centralHeader);
+    offset += localHeader.length + size;
+  });
+
+  const centralSize = centralChunks.reduce((s, c) => s + c.length, 0);
+  const eocd = new Uint8Array(22);
+  const ev = new DataView(eocd.buffer);
+  ev.setUint32(0, 0x06054b50, true);
+  ev.setUint16(4, 0, true);
+  ev.setUint16(6, 0, true);
+  ev.setUint16(8, entries.length, true);
+  ev.setUint16(10, entries.length, true);
+  ev.setUint32(12, centralSize, true);
+  ev.setUint32(16, offset, true);
+  ev.setUint16(20, 0, true);
+
+  const totalLength = offset + centralSize + eocd.length;
+  const result = new Uint8Array(totalLength);
+  let pos = 0;
+  localChunks.forEach(c => { result.set(c, pos); pos += c.length; });
+  centralChunks.forEach(c => { result.set(c, pos); pos += c.length; });
+  result.set(eocd, pos);
+  return result;
+}
+
+function buildStyledXlsxBlob({ sheetName, title, subtitle, headers, colWidths, rowsXml, merges, lastRow }) {
+  const lastCol = getExcelColLetter(headers.length - 1);
+  const safeSheetName = escapeXmlValue(sheetName.slice(0, 31));
+
+  let titleCells = `<c r="A1" s="1" t="inlineStr"><is><t xml:space="preserve">${escapeXmlValue(title)}</t></is></c>`;
+  let subCells = `<c r="A2" s="2" t="inlineStr"><is><t xml:space="preserve">${escapeXmlValue(subtitle)}</t></is></c>`;
+  for (let c = 1; c < headers.length; c++) {
+    const col = getExcelColLetter(c);
+    titleCells += `<c r="${col}1" s="1"/>`;
+    subCells += `<c r="${col}2" s="2"/>`;
+  }
+
+  const headerCells = headers.map((h, i) =>
+    `<c r="${getExcelColLetter(i)}4" s="3" t="inlineStr"><is><t xml:space="preserve">${escapeXmlValue(h)}</t></is></c>`
+  ).join('');
+
+  const topRowsXml =
+    `<row r="1" ht="34" customHeight="1">${titleCells}</row>` +
+    `<row r="2" ht="22" customHeight="1">${subCells}</row>` +
+    `<row r="3" ht="8" customHeight="1"/>` +
+    `<row r="4" ht="28" customHeight="1">${headerCells}</row>`;
+
+  const colsXml = colWidths.map((w, i) =>
+    `<col min="${i + 1}" max="${i + 1}" width="${w}" customWidth="1"/>`
+  ).join('');
+
+  const allMerges = [`A1:${lastCol}1`, `A2:${lastCol}2`, ...merges];
+  const mergeXml = `<mergeCells count="${allMerges.length}">${allMerges.map(m => `<mergeCell ref="${m}"/>`).join('')}</mergeCells>`;
+
+  const stylesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <numFmts count="2">
+    <numFmt numFmtId="164" formatCode="#,##0&quot; đ&quot;"/>
+    <numFmt numFmtId="165" formatCode="#,##0"/>
+  </numFmts>
+  <fonts count="10">
+    <font><sz val="11"/><color rgb="FF16241A"/><name val="Calibri"/></font>
+    <font><b/><sz val="14"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><i/><sz val="10"/><color rgb="FF1B5E20"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF14532D"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFB91C1C"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FFB45309"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF1D4ED8"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF15803D"/><name val="Calibri"/></font>
+    <font><b/><sz val="11"/><color rgb="FF16241A"/><name val="Calibri"/></font>
+  </fonts>
+  <fills count="10">
+    <fill><patternFill patternType="none"/></fill>
+    <fill><patternFill patternType="gray125"/></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF1B5E20"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFE8F5E9"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FF2E7D32"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFF4FBF5"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDCFCE7"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEE2E2"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFFEF3C7"/><bgColor indexed="64"/></patternFill></fill>
+    <fill><patternFill patternType="solid"><fgColor rgb="FFDBEAFE"/><bgColor indexed="64"/></patternFill></fill>
+  </fills>
+  <borders count="4">
+    <border><left/><right/><top/><bottom/><diagonal/></border>
+    <border>
+      <left style="thin"><color rgb="FFCBD5E1"/></left>
+      <right style="thin"><color rgb="FFCBD5E1"/></right>
+      <top style="thin"><color rgb="FFCBD5E1"/></top>
+      <bottom style="thin"><color rgb="FFCBD5E1"/></bottom>
+      <diagonal/>
+    </border>
+    <border>
+      <left style="thin"><color rgb="FFA5D6A7"/></left>
+      <right style="thin"><color rgb="FFA5D6A7"/></right>
+      <top style="thin"><color rgb="FF1B5E20"/></top>
+      <bottom style="medium"><color rgb="FF1B5E20"/></bottom>
+      <diagonal/>
+    </border>
+    <border>
+      <left style="thin"><color rgb="FF86EFAC"/></left>
+      <right style="thin"><color rgb="FF86EFAC"/></right>
+      <top style="medium"><color rgb="FF1B5E20"/></top>
+      <bottom style="double"><color rgb="FF1B5E20"/></bottom>
+      <diagonal/>
+    </border>
+  </borders>
+  <cellStyleXfs count="1">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>
+  </cellStyleXfs>
+  <cellXfs count="21">
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>
+    <xf numFmtId="0" fontId="1" fillId="2" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="2" fillId="3" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="3" fillId="4" borderId="2" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="left" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="0" borderId="1" xfId="0" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="0" fontId="0" fillId="5" borderId="1" xfId="0" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="0" borderId="1" xfId="0" applyNumberFormat="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="0" fillId="5" borderId="1" xfId="0" applyNumberFormat="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="5" fillId="7" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="6" fillId="8" borderId="1" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="8" fillId="6" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="5" fillId="7" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="6" fillId="8" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="7" fillId="9" borderId="1" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="0" fontId="4" fillId="6" borderId="3" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="center" vertical="center"/></xf>
+    <xf numFmtId="164" fontId="4" fillId="6" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+    <xf numFmtId="165" fontId="4" fillId="6" borderId="3" xfId="0" applyNumberFormat="1" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment horizontal="right" vertical="center"/></xf>
+  </cellXfs>
+  <cellStyles count="1">
+    <cellStyle name="Normal" xfId="0" builtinId="0"/>
+  </cellStyles>
+</styleSheet>`;
+
+  const sheetXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">
+  <dimension ref="A1:${lastCol}${lastRow}"/>
+  <sheetViews>
+    <sheetView workbookViewId="0">
+      <pane ySplit="4" topLeftCell="A5" activePane="bottomLeft" state="frozen"/>
+    </sheetView>
+  </sheetViews>
+  <sheetFormatPr defaultRowHeight="22"/>
+  <cols>${colsXml}</cols>
+  <sheetData>${topRowsXml}${rowsXml}</sheetData>
+  ${mergeXml}
+</worksheet>`;
+
+  const contentTypesXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">
+  <Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>
+  <Default Extension="xml" ContentType="application/xml"/>
+  <Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>
+  <Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/>
+  <Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/>
+</Types>`;
+
+  const relsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/>
+</Relationships>`;
+
+  const workbookXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships">
+  <sheets>
+    <sheet name="${safeSheetName}" sheetId="1" r:id="rId1"/>
+  </sheets>
+</workbook>`;
+
+  const wbRelsXml = `<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">
+  <Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/>
+  <Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/>
+</Relationships>`;
+
+  const zipBytes = createStoredZipBytes([
+    { name: '[Content_Types].xml', content: contentTypesXml },
+    { name: '_rels/.rels', content: relsXml },
+    { name: 'xl/workbook.xml', content: workbookXml },
+    { name: 'xl/_rels/workbook.xml.rels', content: wbRelsXml },
+    { name: 'xl/styles.xml', content: stylesXml },
+    { name: 'xl/worksheets/sheet1.xml', content: sheetXml }
+  ]);
+
+  return new Blob([zipBytes], {
+    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
+  });
+}
+
+function downloadBlobFile(blob, filename) {
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  document.body.removeChild(link);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 createApp({
@@ -332,7 +511,6 @@ createApp({
         if (score > 0) scored.push({ item, score });
       });
 
-      // Ưu tiên khớp chính xác tên sản phẩm trước, sau đó ưu tiên sản phẩm còn hàng
       scored.sort((a, b) => {
         if (b.score !== a.score) return b.score - a.score;
         const aStock = a.item.stock > 0 ? 1 : 0;
@@ -522,7 +700,6 @@ createApp({
       this.viewMode = 'store';
       this.activeNav = tab;
 
-      // Tự động thu gọn menu trên điện thoại sau khi chọn mục
       const navCollapse = document.getElementById('navbarNav') || document.querySelector('.navbar-collapse.show');
       if (navCollapse && navCollapse.classList.contains('show') && window.bootstrap) {
         const bsCollapse = bootstrap.Collapse.getInstance(navCollapse) || new bootstrap.Collapse(navCollapse, { toggle: false });
@@ -543,21 +720,41 @@ createApp({
       });
     },
     initSystemData() {
-      // 1. Khởi tạo danh sách tài khoản: chỉ nạp mẫu khi chưa có, KHÔNG xóa tài khoản mới tạo khi F5
+      const isFakeSampleUser = (u) => Boolean(
+        u &&
+        u.role !== 'admin' &&
+        u.password === 'User@123' &&
+        (
+          /^09(1234510[1-5]|391122(0[6-9]|1[0-2]))$/.test(String(u.phone || '')) ||
+          (u.phone === '0900000000' && u.address === 'Khách hàng đánh giá trên web')
+        )
+      );
+      const shouldCleanFakeSamples = !localStorage.getItem('cleanedAllFakeData_v3_huongsac');
+
       let savedUsers = safeReadStorage(localStorage, 'users_huongsac', null);
       if (!Array.isArray(savedUsers) || savedUsers.length === 0) {
-        savedUsers = [deepClone(SECRET_ADMIN), ...deepClone(INITIAL_CUSTOMERS)];
+        savedUsers = [deepClone(SECRET_ADMIN)];
         localStorage.setItem('users_huongsac', JSON.stringify(savedUsers));
       } else {
+        let usersChanged = false;
+        if (shouldCleanFakeSamples) {
+          const filteredUsers = savedUsers.filter(u => !isFakeSampleUser(u));
+          if (filteredUsers.length !== savedUsers.length) {
+            savedUsers = filteredUsers;
+            usersChanged = true;
+          }
+        }
         const adminIdx = savedUsers.findIndex(u => u.username === SECRET_ADMIN.username);
         if (adminIdx === -1) {
           savedUsers.unshift(deepClone(SECRET_ADMIN));
+          usersChanged = true;
+        }
+        if (usersChanged) {
           localStorage.setItem('users_huongsac', JSON.stringify(savedUsers));
         }
       }
       this.users = savedUsers;
 
-      // 2. Đồng bộ phiên đăng nhập của RIÊNG tab hiện tại từ sessionStorage
       const savedSessionUser = safeReadStorage(sessionStorage, 'currentUser_huongsac', null);
       if (savedSessionUser) {
         const freshUser = this.users.find(u => u.username.toLowerCase() === savedSessionUser.username.toLowerCase());
@@ -572,14 +769,12 @@ createApp({
         }
       }
 
-      // Admin chỉ để trống giỏ hàng trong bộ nhớ tab hiện tại, KHÔNG xóa giỏ hàng của khách trong localStorage
       if (this.isAdmin) {
         this.cart = [];
       } else {
         this.cart = safeReadStorage(localStorage, 'cart_huongsac', []);
       }
 
-      // 3. Khởi tạo Nhà vườn / HTX (tự bổ sung thêm đối tác mới cho các vùng trồng mở rộng)
       let savedSuppliers = safeReadStorage(localStorage, 'suppliers_huongsac', null);
       const deletedSupplierIds = safeReadStorage(localStorage, 'deletedSupplierIds_huongsac', []);
       if (!Array.isArray(savedSuppliers)) {
@@ -597,31 +792,48 @@ createApp({
       }
       this.suppliers = savedSuppliers;
 
-      // 4. Khởi tạo Nhật ký Nhập/Xuất
       let savedLogs = safeReadStorage(localStorage, 'supplyLogs_huongsac', null);
       if (!Array.isArray(savedLogs)) {
         savedLogs = deepClone(DEFAULT_LOGS);
         localStorage.setItem('supplyLogs_huongsac', JSON.stringify(savedLogs));
+      } else if (shouldCleanFakeSamples) {
+        const filteredLogs = savedLogs.filter(l => l && l.id !== 'PK88205' && l.id !== 'PK88206');
+        if (filteredLogs.length !== savedLogs.length) {
+          savedLogs = filteredLogs;
+          localStorage.setItem('supplyLogs_huongsac', JSON.stringify(savedLogs));
+        }
       }
       this.supplyLogs = savedLogs;
 
-      // 5. Khởi tạo Đơn đặt hàng
       let savedOrders = safeReadStorage(localStorage, 'orders_huongsac', null);
       if (!Array.isArray(savedOrders)) {
-        savedOrders = deepClone(INITIAL_ORDERS);
+        savedOrders = [];
         localStorage.setItem('orders_huongsac', JSON.stringify(savedOrders));
+      } else if (shouldCleanFakeSamples) {
+        const filteredOrders = savedOrders.filter(o => o && !/^DH1001(0[1-9]|1[0-2])$/.test(String(o.id || '')));
+        if (filteredOrders.length !== savedOrders.length) {
+          savedOrders = filteredOrders;
+          localStorage.setItem('orders_huongsac', JSON.stringify(savedOrders));
+        }
       }
       this.orders = savedOrders;
 
-      // 6. Khởi tạo Đánh giá sản phẩm
       let savedReviews = safeReadStorage(localStorage, 'reviews_huongsac', null);
       if (!Array.isArray(savedReviews)) {
-        savedReviews = deepClone(DEFAULT_REVIEWS);
+        savedReviews = [];
         localStorage.setItem('reviews_huongsac', JSON.stringify(savedReviews));
+      } else if (shouldCleanFakeSamples) {
+        const filteredReviews = savedReviews.filter(r => !(Number(r.id) >= 101 && Number(r.id) <= 112));
+        if (filteredReviews.length !== savedReviews.length) {
+          savedReviews = filteredReviews;
+          localStorage.setItem('reviews_huongsac', JSON.stringify(savedReviews));
+        }
+      }
+      if (shouldCleanFakeSamples) {
+        localStorage.setItem('cleanedAllFakeData_v3_huongsac', '1');
       }
       this.reviews = savedReviews;
 
-      // 7. Khởi tạo Hộp thư liên hệ
       let savedMessages = safeReadStorage(localStorage, 'messages_huongsac', null);
       if (!Array.isArray(savedMessages)) {
         savedMessages = [];
@@ -678,7 +890,6 @@ createApp({
       });
     },
     loadProducts() {
-      // Hiển thị nhanh dữ liệu đang lưu trong máy, sau đó tự động đồng bộ sản phẩm mới từ tệp JSON
       const savedProducts = safeReadStorage(localStorage, 'products_huongsac', null);
       if (Array.isArray(savedProducts) && savedProducts.length > 0) {
         this.allProducts = savedProducts;
@@ -721,13 +932,11 @@ createApp({
           try {
             data = JSON.parse(cleanText);
           } catch (parseErr) {
-            // Tự động xử lý trường hợp dư dấu phẩy cuối mảng/đối tượng khi chỉnh tay JSON
             const fixedText = cleanText.replace(/,\s*([}\]])/g, '$1');
             data = JSON.parse(fixedText);
           }
 
           if (Array.isArray(data) && data.length > 0) {
-            // Loại bỏ ID trùng lặp nếu có và chuẩn hóa từng sản phẩm
             const seenIds = new Set();
             const normalizedJson = [];
             data.forEach(rawItem => {
@@ -746,14 +955,12 @@ createApp({
                 const savedMap = new Map(savedProducts.map(p => [Number(p.id), p]));
                 const merged = [];
 
-                // Giữ lại các sản phẩm do Admin tự tạo trực tiếp trên giao diện
                 savedProducts.forEach(p => {
                   if (p.createdByAdmin && !seenIds.has(Number(p.id))) {
                     merged.push(p);
                   }
                 });
 
-                // Đồng bộ từ products.json: tự thêm sản phẩm mới (VD: 21 SP mới), giữ tồn kho và chỉnh sửa của Admin
                 normalizedJson.forEach(jsonItem => {
                   if (deletedIds.includes(jsonItem.id)) return;
                   const existing = savedMap.get(jsonItem.id);
@@ -825,7 +1032,6 @@ createApp({
       }, 1000);
     },
     autoRotateFlashSale() {
-      // Tránh xoay vòng trùng khi mở nhiều tab cùng lúc
       const latestState = safeReadStorage(localStorage, 'flashSaleState_huongsac', null);
       const now = Math.floor(Date.now() / 1000);
       if (latestState && latestState.endTime > now + 5 && Array.isArray(latestState.ids)) {
@@ -1055,23 +1261,6 @@ createApp({
         verified: Boolean(hasBought)
       };
 
-      const latestUsers = safeReadStorage(localStorage, 'users_huongsac', this.users);
-      if (!latestUsers.some(u => u.username.toLowerCase() === uname.toLowerCase())) {
-        const autoAccount = {
-          name: name,
-          username: uname,
-          email: `${uname}@gmail.com`,
-          phone: '0900000000',
-          address: 'Khách hàng đánh giá trên web',
-          password: 'User@123',
-          role: 'customer',
-          locked: false
-        };
-        latestUsers.push(autoAccount);
-        this.users = latestUsers;
-        localStorage.setItem('users_huongsac', JSON.stringify(this.users));
-      }
-
       this.reviews.unshift(newRev);
       localStorage.setItem('reviews_huongsac', JSON.stringify(this.reviews));
       this.reviewForm = { reviewerName: '', rating: 5, comment: '' };
@@ -1245,7 +1434,6 @@ createApp({
         return;
       }
 
-      // Đọc bản tồn kho mới nhất trước khi chốt đơn để không bị lệch khi mở nhiều tab
       const freshProducts = safeReadStorage(localStorage, 'products_huongsac', this.allProducts);
       if (Array.isArray(freshProducts) && freshProducts.length > 0) {
         this.allProducts = freshProducts;
@@ -1305,7 +1493,6 @@ createApp({
       const inputUser = this.loginForm.username.trim().toLowerCase();
       const pw = this.loginForm.password;
 
-      // Luôn đọc danh sách tài khoản mới nhất từ localStorage
       const freshUsers = safeReadStorage(localStorage, 'users_huongsac', this.users);
       if (Array.isArray(freshUsers) && freshUsers.length > 0) {
         this.users = freshUsers;
@@ -1329,7 +1516,7 @@ createApp({
       sessionStorage.setItem('currentUser_huongsac', JSON.stringify(this.currentUser));
 
       if (found.role === 'admin') {
-        this.cart = []; // Chỉ xóa giỏ hàng trên giao diện tab Admin, KHÔNG ghi đè localStorage
+        this.cart = [];
         this.viewMode = 'admin';
       } else {
         this.cart = safeReadStorage(localStorage, 'cart_huongsac', []);
@@ -1361,7 +1548,6 @@ createApp({
         return;
       }
 
-      // Đọc bản mới nhất từ localStorage để không ghi đè tài khoản vừa tạo ở tab khác
       const freshUsers = safeReadStorage(localStorage, 'users_huongsac', this.users);
       if (Array.isArray(freshUsers) && freshUsers.length > 0) {
         this.users = freshUsers;
@@ -1674,28 +1860,170 @@ createApp({
       }
     },
     exportInventoryCSV() {
-      let csv = '\uFEFFMã SP,Tên Nông Sản,Danh Mục,Nhà Vườn Cung Ứng,Xuất Xứ,Giá Vốn,Giá Bán Lẻ,Đơn Vị,Tồn Kho,Tổng Giá Trị Bán\n';
-      this.allProducts.forEach(p => {
-        csv += `${p.id},"${p.name}","${p.category}","${p.supplier || ''}","${p.origin}",${p.costPrice || 0},${p.price},"${p.unit}",${p.stock},${p.price * p.stock}\n`;
+      const headers = ['Mã SP', 'Tên Nông Sản', 'Danh Mục', 'Nhà Vườn Cung Ứng', 'Xuất Xứ', 'Giá Vốn', 'Giá Bán Lẻ', 'Đơn Vị', 'Tồn Kho', 'Tổng Giá Trị Bán'];
+      const colWidths = [10, 32, 16, 34, 15, 16, 16, 14, 13, 22];
+      const strCell = (ref, style, text) =>
+        `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escapeXmlValue(text)}</t></is></c>`;
+      const numCell = (ref, style, val) =>
+        `<c r="${ref}" s="${style}"><v>${Number(val) || 0}</v></c>`;
+
+      let rowsXml = '';
+      let totalStock = 0;
+      let totalValue = 0;
+
+      this.allProducts.forEach((p, idx) => {
+        const r = 5 + idx;
+        const alt = idx % 2 === 1;
+        const sLeft = alt ? 5 : 4;
+        const sCenter = alt ? 7 : 6;
+        const sMoney = alt ? 9 : 8;
+        const stock = Number(p.stock) || 0;
+        const price = Number(p.price) || 0;
+        const costPrice = Number(p.costPrice) || Math.round(price * 0.7);
+        const rowTotal = price * stock;
+        const sStock = stock <= 0 ? 12 : (stock <= 10 ? 13 : (alt ? 11 : 10));
+
+        totalStock += stock;
+        totalValue += rowTotal;
+
+        const rowCells =
+          numCell(`A${r}`, sCenter, p.id) +
+          strCell(`B${r}`, sLeft, p.name) +
+          strCell(`C${r}`, sCenter, p.category) +
+          strCell(`D${r}`, sLeft, p.supplier || '') +
+          strCell(`E${r}`, sCenter, p.origin) +
+          numCell(`F${r}`, sMoney, costPrice) +
+          numCell(`G${r}`, sMoney, price) +
+          strCell(`H${r}`, sCenter, p.unit) +
+          numCell(`I${r}`, sStock, stock) +
+          `<c r="J${r}" s="${sMoney}"><f>G${r}*I${r}</f><v>${rowTotal}</v></c>`;
+
+        rowsXml += `<row r="${r}" ht="22" customHeight="1">${rowCells}</row>`;
       });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Bao_Cao_Ton_Kho_HuongSac_${new Date().toISOString().slice(0,10)}.csv`;
-      link.click();
-      this.showToast('Đã xuất file Báo cáo Tồn kho (CSV)!');
+
+      const merges = [];
+      let lastRow = 4;
+
+      if (this.allProducts.length === 0) {
+        let emptyCells = strCell('A5', 6, 'Hiện chưa có mặt hàng nông sản nào trong kho.');
+        for (let c = 1; c < headers.length; c++) emptyCells += `<c r="${getExcelColLetter(c)}5" s="6"/>`;
+        rowsXml += `<row r="5" ht="26" customHeight="1">${emptyCells}</row>`;
+        merges.push('A5:J5');
+        lastRow = 5;
+      } else {
+        const sumRow = 5 + this.allProducts.length;
+        const lastDataRow = sumRow - 1;
+        let sumCells = strCell(`A${sumRow}`, 18, `TỔNG CỘNG (${this.allProducts.length} MẶT HÀNG)`);
+        for (let c = 1; c < 8; c++) sumCells += `<c r="${getExcelColLetter(c)}${sumRow}" s="18"/>`;
+        sumCells += `<c r="I${sumRow}" s="20"><f>SUM(I5:I${lastDataRow})</f><v>${totalStock}</v></c>`;
+        sumCells += `<c r="J${sumRow}" s="19"><f>SUM(J5:J${lastDataRow})</f><v>${totalValue}</v></c>`;
+        rowsXml += `<row r="${sumRow}" ht="26" customHeight="1">${sumCells}</row>`;
+        merges.push(`A${sumRow}:H${sumRow}`);
+        lastRow = sumRow;
+      }
+
+      const subtitle = `Ngày xuất: ${new Date().toLocaleString('vi-VN')} | Quy mô: ${this.allProducts.length} mặt hàng | Tổng tồn: ${totalStock.toLocaleString('vi-VN')} đơn vị | Vốn ước tính: ${this.formatPrice(this.totalInventoryCost)}`;
+      const blob = buildStyledXlsxBlob({
+        sheetName: 'Ton Kho Nong San',
+        title: 'BÁO CÁO TỒN KHO NÔNG SẢN - HƯƠNG SẮC ĐẤT PHÙ SA',
+        subtitle,
+        headers,
+        colWidths,
+        rowsXml,
+        merges,
+        lastRow
+      });
+
+      downloadBlobFile(blob, `Bao_Cao_Ton_Kho_HuongSac_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      this.showToast('Đã xuất Báo cáo Tồn kho Excel (.xlsx) thành công');
     },
     exportOrdersCSV() {
-      let csv = '\uFEFFMã Đơn,Ngày Đặt,Khách Hàng,Số Điện Thoại,Địa Chỉ,Thanh Toán,Tổng Tiền,Trạng Thái\n';
-      this.orders.forEach(o => {
-        csv += `${o.id},"${o.createdAt}","${o.customer.name}","${o.customer.phone}","${o.customer.address}","${o.customer.payment}",${o.total},"${o.status}"\n`;
+      const headers = ['Mã Đơn', 'Ngày Đặt', 'Khách Hàng', 'Số Điện Thoại', 'Địa Chỉ Giao Hàng', 'Chi Tiết Nông Sản', 'Thanh Toán', 'Tổng Tiền', 'Trạng Thái'];
+      const colWidths = [14, 21, 22, 15, 32, 46, 14, 18, 17];
+      const strCell = (ref, style, text) =>
+        `<c r="${ref}" s="${style}" t="inlineStr"><is><t xml:space="preserve">${escapeXmlValue(text)}</t></is></c>`;
+      const numCell = (ref, style, val) =>
+        `<c r="${ref}" s="${style}"><v>${Number(val) || 0}</v></c>`;
+
+      let rowsXml = '';
+      let validRevenue = 0;
+
+      this.orders.forEach((o, idx) => {
+        const r = 5 + idx;
+        const alt = idx % 2 === 1;
+        const sLeft = alt ? 5 : 4;
+        const sCenter = alt ? 7 : 6;
+        const sMoney = alt ? 9 : 8;
+        const orderTotal = Number(o.total) || 0;
+        if (o.status !== 'Đã hủy') validRevenue += orderTotal;
+
+        const itemLines = Array.isArray(o.items)
+          ? o.items.map(i => `- ${i.name} (x${i.quantity} ${i.unit})`)
+          : [];
+        if (o.freeGift) {
+          itemLines.push(`+ Quà tặng: ${o.freeGift}`);
+        }
+        const itemsText = itemLines.join('\n');
+
+        const wrappedItemLines = itemLines.reduce((sum, line) => sum + Math.max(1, Math.ceil(line.length / 40)), 0);
+        const addressText = o.customer.address || '';
+        const wrappedAddressLines = Math.max(1, Math.ceil(addressText.length / 26));
+        const maxLines = Math.max(1, wrappedItemLines, wrappedAddressLines);
+        const rowHeight = Math.max(26, maxLines * 18 + 10);
+
+        const statusStyle = o.status === 'Hoàn thành'
+          ? 14
+          : (o.status === 'Đã hủy' ? 15 : (o.status === 'Chờ xử lý' ? 16 : 17));
+        const payLabel = o.customer.payment === 'BANK' ? 'Chuyển khoản' : o.customer.payment;
+
+        const rowCells =
+          strCell(`A${r}`, sCenter, `#${o.id}`) +
+          strCell(`B${r}`, sCenter, o.createdAt || '') +
+          strCell(`C${r}`, sLeft, o.customer.name || '') +
+          strCell(`D${r}`, sCenter, o.customer.phone || '') +
+          strCell(`E${r}`, sLeft, addressText) +
+          strCell(`F${r}`, sLeft, itemsText) +
+          strCell(`G${r}`, sCenter, payLabel) +
+          numCell(`H${r}`, sMoney, orderTotal) +
+          strCell(`I${r}`, statusStyle, o.status || '');
+
+        rowsXml += `<row r="${r}" ht="${rowHeight}" customHeight="1">${rowCells}</row>`;
       });
-      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-      const link = document.createElement('a');
-      link.href = URL.createObjectURL(blob);
-      link.download = `Bao_Cao_Don_Hang_HuongSac_${new Date().toISOString().slice(0,10)}.csv`;
-      link.click();
-      this.showToast('Đã xuất file Báo cáo Đơn hàng (CSV)!');
+
+      const merges = [];
+      let lastRow = 4;
+
+      if (this.orders.length === 0) {
+        let emptyCells = strCell('A5', 6, 'Hiện chưa có đơn đặt hàng nào trên hệ thống.');
+        for (let c = 1; c < headers.length; c++) emptyCells += `<c r="${getExcelColLetter(c)}5" s="6"/>`;
+        rowsXml += `<row r="5" ht="26" customHeight="1">${emptyCells}</row>`;
+        merges.push('A5:I5');
+        lastRow = 5;
+      } else {
+        const sumRow = 5 + this.orders.length;
+        let sumCells = strCell(`A${sumRow}`, 18, `TỔNG DOANH THU HỢP LỆ (KHÔNG TÍNH ĐƠN HỦY)`);
+        for (let c = 1; c < 7; c++) sumCells += `<c r="${getExcelColLetter(c)}${sumRow}" s="18"/>`;
+        sumCells += numCell(`H${sumRow}`, 19, validRevenue);
+        sumCells += strCell(`I${sumRow}`, 18, `${this.orders.length} đơn`);
+        rowsXml += `<row r="${sumRow}" ht="26" customHeight="1">${sumCells}</row>`;
+        merges.push(`A${sumRow}:G${sumRow}`);
+        lastRow = sumRow;
+      }
+
+      const subtitle = `Ngày xuất: ${new Date().toLocaleString('vi-VN')} | Tổng số đơn: ${this.orders.length} | Doanh thu hợp lệ: ${this.formatPrice(validRevenue)}`;
+      const blob = buildStyledXlsxBlob({
+        sheetName: 'Bao Cao Don Hang',
+        title: 'BÁO CÁO ĐƠN ĐẶT HÀNG - HƯƠNG SẮC ĐẤT PHÙ SA',
+        subtitle,
+        headers,
+        colWidths,
+        rowsXml,
+        merges,
+        lastRow
+      });
+
+      downloadBlobFile(blob, `Bao_Cao_Don_Hang_HuongSac_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      this.showToast('Đã xuất Báo cáo Đơn hàng Excel (.xlsx) thành công');
     },
     showToast(message) {
       this.toastMessage = message;
